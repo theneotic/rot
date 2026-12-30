@@ -1,0 +1,53 @@
+// Official Rot Standard Library Demo (examples/official_demo.rot)
+// Exercises std/math.rot, std/strings.rot, std/json.rot, and std/http.rot.
+import "../std/math.rot"
+import "../std/strings.rot"
+import "../std/json.rot"
+import "../std/http.rot"
+
+fn main() {
+    print("=== Rot Official std/ Demo ===")
+
+    // --- std/math.rot ---
+    print("pi={pi()} tau={tau()} e={e()}")
+    print("clamp(15,0,10)={clamp(15.0, 0.0, 10.0)} clamp(-3,0,10)={clamp(-3.0, 0.0, 10.0)} clamp(4,0,10)={clamp(4.0, 0.0, 10.0)}")
+    print("lerp(10,20,0.25)={lerp(10.0, 20.0, 0.25)}")
+    print("round_num(3.7)={round_num(3.7)} round_num(3.2)={round_num(3.2)}")
+    let rad = deg_to_rad(180.0)
+    print("deg_to_rad(180)={rad} rad_to_deg(pi)={rad_to_deg(pi())}")
+    print("dist2d(0,0,3,4)={dist2d(0.0, 0.0, 3.0, 4.0)}")
+
+    // --- std/strings.rot ---
+    print("contains('rot lang','lang')={str_contains("rot lang", "lang")} contains('rot','xyz')={str_contains("rot", "xyz")}")
+    print("repeat('ab',3)={str_repeat("ab", 3)} repeat('x',0)='{str_repeat("x", 0)}'")
+    print("ends_with('main.rot','.rot')={str_ends_with("main.rot", ".rot")} ends_with('main.rot','.rs')={str_ends_with("main.rot", ".rs")}")
+    let parts: str[] = ["math", "strings", "json", "http"]
+    print("join={str_join(parts, ", ")}")
+    print("trim='{str_trim_spaces(" \t\r\n hello rot \r\n\t ")}'")
+
+    // --- std/json.rot ---
+    let raw_msg = "hi \"rot\"\nline2\tend\\"
+    print("json_escape={json_escape(raw_msg)}")
+    let fields: str[] = [
+        json_kv("lang", json_str("rot")),
+        json_kv("message", json_str(raw_msg)),
+        json_kv("version", json_int(1)),
+        json_kv("dist", json_num(dist2d(0.0, 0.0, 3.0, 4.0))),
+        json_kv("ok", json_bool(true))
+    ]
+    let payload = json_obj(fields)
+    print("json_obj={payload}")
+
+    // --- std/http.rot ---
+    let req = "GET /api/status HTTP/1.1\r\nHost: localhost\r\n\r\n"
+    print("method_GET={http_method_is(req, "GET")} method_POST={http_method_is(req, "POST")}")
+    print("path_status={http_path_is(req, "/api/status")} path_prefix={http_path_is(req, "/api")} path_other={http_path_is(req, "/health")}")
+    print("--- http_ok ---")
+    print(http_ok("hello"))
+    print("--- http_html ---")
+    print(http_html("<h1>Rot</h1>"))
+    print("--- http_json ---")
+    print(http_json(payload))
+    print("--- http_not_found ---")
+    print(http_not_found("missing"))
+}

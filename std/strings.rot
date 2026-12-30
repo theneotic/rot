@@ -1,0 +1,81 @@
+// Official Rot Standard Library — Strings Module (std/strings.rot)
+// Common string search, repetition, suffix matching, joining, and trimming helpers.
+
+fn str_contains(haystack: str, needle: str) -> bool {
+    let hlen = len(haystack)
+    let nlen = len(needle)
+    if nlen == 0 {
+        return true
+    }
+    if nlen > hlen {
+        return false
+    }
+    let first = str_char_at(needle, 0)
+    let limit = hlen - nlen
+    var i: i32 = 0
+    while i <= limit {
+        if str_char_at(haystack, i) == first {
+            if str_slice(haystack, i, i + nlen) == needle {
+                return true
+            }
+        }
+        i = i + 1
+    }
+    return false
+}
+
+fn str_repeat(s: str, count: i32) -> str {
+    let b = buf_new()
+    var i: i32 = 0
+    while i < count {
+        buf_push(b, s)
+        i = i + 1
+    }
+    return buf_to_str(b)
+}
+
+fn str_ends_with(s: str, suffix: str) -> bool {
+    let slen = len(s)
+    let suflen = len(suffix)
+    if suflen > slen {
+        return false
+    }
+    return str_slice(s, slen - suflen, slen) == suffix
+}
+
+fn str_join(items: str[], sep: str) -> str {
+    let b = buf_new()
+    let n = len(items)
+    var i: i32 = 0
+    while i < n {
+        if i > 0 {
+            buf_push(b, sep)
+        }
+        buf_push(b, items[i])
+        i = i + 1
+    }
+    return buf_to_str(b)
+}
+
+fn str_trim_spaces(s: str) -> str {
+    let n = len(s)
+    var start: i32 = 0
+    while start < n {
+        let c = str_char_at(s, start)
+        if c == 32 || c == 9 || c == 10 || c == 13 {
+            start = start + 1
+        } else {
+            break
+        }
+    }
+    var end: i32 = n
+    while end > start {
+        let c = str_char_at(s, end - 1)
+        if c == 32 || c == 9 || c == 10 || c == 13 {
+            end = end - 1
+        } else {
+            break
+        }
+    }
+    return str_slice(s, start, end)
+}

@@ -8,6 +8,8 @@
   <a href="#02--bootstrap-proof"><img src="https://img.shields.io/badge/BOOTSTRAP-GEN1%20%3D%3D%3D%20GEN2-111318?style=flat&amp;logo=target&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="Bootstrap Verified" /></a>
   <a href="./SPEC.md"><img src="https://img.shields.io/badge/SPEC-DOC-111318?style=flat&amp;logo=readthedocs&amp;logoColor=FF2A2A&amp;labelColor=0A0B0E" alt="Language Spec" /></a>
   <a href="./AGENTS.md"><img src="https://img.shields.io/badge/AI_AGENTS-AGENTS.md-111318?style=flat&amp;logo=openai&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="AI Agents Guide" /></a>
+  <a href="https://theneotic.github.io/rot-web/"><img src="https://img.shields.io/badge/PLAYGROUND-LIVE-111318?style=flat&amp;logo=webgl&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="Live Playground" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-111318?style=flat&amp;logo=opensourceinitiative&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="MIT License" /></a>
 </p>
 
 <p align="center">
@@ -129,20 +131,25 @@ fn main() {
 <a id="04--quickstart"></a>
 ## 04 // QUICKSTART
 
-Download `rotc.exe` (and `rotc_self.exe`) from [**Releases `v1.3.0`**](https://github.com/theneotic/rot/releases/tag/v1.3.0):
+Install `rotc.exe` & `rotc_self.exe` on Windows in one command (adds `%LOCALAPPDATA%\rot\bin` to your User `PATH`), try it instantly in the [**Live Browser Playground**](https://theneotic.github.io/rot-web/), or download manually from [**Releases `v1.3.0`**](https://github.com/theneotic/rot/releases/tag/v1.3.0):
+
+```powershell
+# Install rotc + rotc_self on Windows
+irm https://raw.githubusercontent.com/theneotic/rot/main/install.ps1 | iex
+```
 
 ```powershell
 # 1. Run a real native HTTP/1.1 server written 100% in Rot
-.\rotc.exe build examples\server.rot --native --run
+rotc build examples\server.rot --native --run
 
 # 2. Compile & run the multi-file v0.5 showcase as a standalone native .exe (no C compiler needed)
-.\rotc.exe build examples\v05_demo\main.rot --native --run
+rotc build examples\v05_demo\main.rot --native --run
 
 # 3. Compile & run in Node.js + emit a self-contained browser runner (out.html)
-.\rotc.exe build examples\battle.rot --web --html --run
+rotc build examples\battle.rot --web --html --run
 
 # 4. Run Rot's self-hosted compiler (compiled from Rot itself)
-.\rotc_self.exe examples\battle.rot --out-js battle.js --out-c battle.c
+rotc_self examples\battle.rot --out-js battle.js --out-c battle.c
 node battle.js
 ```
 

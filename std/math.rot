@@ -1,0 +1,46 @@
+// Official Rot Standard Library — Math Module (std/math.rot)
+// Constants, interpolation, rounding, angle conversion, and 2D distance.
+
+fn pi() -> f64 {
+    return 3.141592653589793
+}
+
+fn tau() -> f64 {
+    return 6.283185307179586
+}
+
+fn e() -> f64 {
+    return 2.718281828459045
+}
+
+fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo {
+        return lo
+    }
+    if x > hi {
+        return hi
+    }
+    return x
+}
+
+fn lerp(a: f64, b: f64, t: f64) -> f64 {
+    return a + (b - a) * t
+}
+
+fn round_num(x: f64) -> f64 {
+    return math_floor(x + 0.5)
+}
+
+fn deg_to_rad(deg: f64) -> f64 {
+    return deg * pi() / 180.0
+}
+
+fn rad_to_deg(rad: f64) -> f64 {
+    return rad * 180.0 / pi()
+}
+
+fn dist2d(x1: f64, y1: f64, x2: f64, y2: f64) -> f64 {
+    let dx = x2 - x1
+    let dy = y2 - y1
+    return math_sqrt(dx * dx + dy * dy)
+}
