@@ -1,0 +1,14 @@
+// First Rot program
+fn square(x) {
+    return x * x
+}
+
+fn main() {
+    print("Welcome to Rot v0.1")
+    var i = 1
+    while i < 6 {
+        let result = square(i)
+        print(result)
+        i = i + 1
+    }
+}

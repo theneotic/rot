@@ -1,0 +1,46 @@
+// Rot v0.5 Full Feature Showcase: modules, enums/match, generics, for loops, maps, raw blocks, and 2D PPM graphics
+import "shapes.rot"
+
+fn main() {
+    let s1 = Shape.Point
+    let s2 = Shape.Circle(2.0)
+    let s3 = Shape.Rect(3.0, 4.0)
+    print("Areas: {area(s1)}, {area(s2)}, {area(s3)}")
+
+    let bi = Box<i32>(42)
+    let bs = Box("Rot v0.5")
+    print("Boxes: {bi.value}, {bs.value}, id={identity("ok")}")
+
+    var total: i32 = 0
+    for i in 1..=5 {
+        total = total + i
+    }
+    let tags: str[] = ["fast", "ergonomic", "safe"]
+    for t in tags {
+        print(" - {t}")
+    }
+    print("Sum 1..=5 = {total}")
+
+    var scores: Map<str, i32> = map_new()
+    scores["neotic"] = 100
+    map_set(scores, "nullbug", 0)
+    let top = scores["neotic"] ?? -1
+    print("Scores count={len(scores)}, top={top}, has_nullbug={map_has(scores, "nullbug")}")
+
+    raw {
+        let ptr = raw_alloc(16)
+        raw_write_u8(ptr, 0, 82)
+        raw_write_i32(ptr, 4, 2026)
+        print("Raw block: byte={raw_read_u8(ptr, 0)}, year={raw_read_i32(ptr, 4)}")
+        raw_free(ptr)
+    }
+
+    let canvas = gfx_new(16, 16)
+    gfx_clear(canvas, 15, 17, 23)
+    gfx_fill_rect(canvas, 3, 3, 10, 10, 88, 166, 255)
+    gfx_draw_line(canvas, 0, 0, 15, 15, 63, 185, 80)
+    gfx_set_pixel(canvas, 15, 0, 255, 123, 114)
+    if gfx_save_ppm(canvas, "demo_out.ppm") {
+        print("Saved 16x16 image -> demo_out.ppm")
+    }
+}

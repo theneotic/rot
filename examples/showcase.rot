@@ -1,0 +1,66 @@
+// Rot v0.2 Showcase: Gradual Power (Static Types, Structs, Optionals, Interpolation, Dual C/JS)
+
+struct Vec3 {
+    x: f32
+    y: f32
+    z: f32
+}
+
+struct Player {
+    tag: str
+    pos: Vec3
+    hp: i32
+}
+
+fn greet(name: str?) {
+    let user = name ?? "Guest"
+    print("Hello, {user}")
+}
+
+fn scale_vector(v: Vec3, factor: f32) -> Vec3 {
+    return Vec3(v.x * factor, v.y * factor, v.z * factor)
+}
+
+fn classify_hp(hp: i32) -> str {
+    if hp <= 0 {
+        return "down"
+    } else if hp < 50 {
+        return "low"
+    } else {
+        return "healthy"
+    }
+}
+
+fn main() {
+    greet("Neotic")
+    greet(none)
+
+    let origin = Vec3(1.0, 2.0, 3.0)
+    let scaled = scale_vector(origin, 2.5)
+    print(scaled)
+
+    var moved = origin
+    moved.x = moved.x + 10.0
+    print("origin.x={origin.x}, moved.x={moved.x}")
+
+    let p = Player("Alistair", moved, 75)
+    let status = classify_hp(p.hp)
+    print("{p.tag} status: {status}")
+
+    // Integer division matches C & JS identically
+    let half: i32 = 7 / 2
+    let rem: i32 = 7 % 2
+    print("7 / 2 = {half}, 7 % 2 = {rem}")
+
+    var i: i32 = 0
+    while i < 6 {
+        i = i + 1
+        if i == 2 {
+            continue
+        }
+        if i == 5 {
+            break
+        }
+        print(i)
+    }
+}

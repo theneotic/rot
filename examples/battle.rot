@@ -1,0 +1,51 @@
+// A mini RPG battle simulator written in Rot v0.2
+
+struct Fighter {
+    name: str
+    hp: i32
+    power: i32
+}
+
+fn strike(attacker: Fighter, defender: Fighter, bonus: i32?) -> Fighter {
+    let extra = bonus ?? 0
+    let dmg = attacker.power + extra
+    var next_hp = defender.hp - dmg
+    if next_hp < 0 {
+        next_hp = 0
+    }
+    print("{attacker.name} hits {defender.name} for {dmg} damage! ({defender.name} HP: {next_hp})")
+    return Fighter(defender.name, next_hp, defender.power)
+}
+
+fn main() {
+    var hero = Fighter("Neotic", 50, 12)
+    var boss = Fighter("NullBug", 55, 10)
+    var round: i32 = 1
+
+    print("=== {hero.name} vs {boss.name} ===")
+
+    while hero.hp > 0 && boss.hp > 0 {
+        print("")
+        print("--- Round {round} ---")
+
+        if round % 2 == 0 {
+            boss = strike(hero, boss, 6)
+        } else {
+            boss = strike(hero, boss, none)
+        }
+
+        if boss.hp <= 0 {
+            break
+        }
+
+        hero = strike(boss, hero, none)
+        round = round + 1
+    }
+
+    print("")
+    if hero.hp > 0 {
+        print("Winner: {hero.name} with {hero.hp} HP left!")
+    } else {
+        print("Winner: {boss.name} with {boss.hp} HP left!")
+    }
+}

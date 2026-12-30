@@ -1,0 +1,23 @@
+// Shared geometry module imported by examples/v05_demo/main.rot
+
+enum Shape {
+    Point,
+    Circle(f64),
+    Rect(f64, f64),
+}
+
+struct Box<T> {
+    value: T
+}
+
+fn identity<T>(x: T) -> T {
+    return x
+}
+
+fn area(s: Shape) -> f64 {
+    match s {
+        Shape.Point => return 0.0
+        Shape.Circle(r) => return 3.14159 * r * r
+        Shape.Rect(w, h) => return w * h
+    }
+}
