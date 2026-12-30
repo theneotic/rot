@@ -1,4 +1,4 @@
-// Rot v1.1.0 Calculator — works in both the Web Playground and native rotc.exe
+// Rot v1.2 Interactive Calculator — works in the Web Playground, JS/Node, C99, and native rotc.exe
 // Supports: +  -  *  /  %  ^ (power)  sqrt
 
 fn calc(a: f64, op: str, b: f64) -> f64? {
@@ -27,12 +27,20 @@ fn calc(a: f64, op: str, b: f64) -> f64? {
     return none
 }
 
-fn show(a: f64, op: str, b: f64) {
-    let res = calc(a, op, b)
-    if res == none {
-        print("{a} {op} {b} => error (invalid math)")
-        return
-    }
+print("=== Rot v1.2 Calculator ===")
+let a_str = input("First number: ")
+let a = str_to_f64(a_str)
+let op = input("Operator (+ - * / % ^ sqrt): ")
+var b = 0.0
+if op != "sqrt" {
+    let b_str = input("Second number: ")
+    b = str_to_f64(b_str)
+}
+
+let res = calc(a, op, b)
+if res == none {
+    print("Error: invalid operation or division by zero")
+} else {
     let val = res ?? 0.0
     if op == "sqrt" {
         print("sqrt({a}) = {val}")
@@ -40,13 +48,3 @@ fn show(a: f64, op: str, b: f64) {
         print("{a} {op} {b} = {val}")
     }
 }
-
-print("=== Rot v1.1 Calculator ===")
-show(12.0, "+", 8.0)
-show(45.0, "-", 19.5)
-show(6.5, "*", 4.0)
-show(22.0, "/", 7.0)
-show(10.0, "/", 0.0)
-show(29.0, "%", 5.0)
-show(2.0, "^", 10.0)
-show(144.0, "sqrt", 0.0)
