@@ -1,0 +1,26 @@
+{
+  "Main Function": {
+    "prefix": "fnmain",
+    "body": [
+      "fn main() {",
+      "    print(\"${1:Hello from Rot v1.0!}\")",
+      "}"
+    ],
+    "description": "Entry point function for a Rot program"
+  },
+  "HTTP Server": {
+    "prefix": "rotserver",
+    "body": [
+      "let srv = net_listen(\"127.0.0.1\", ${1:8080})",
+      "while true {",
+      "    let conn = net_accept(srv)",
+      "    let req = net_read(conn) ?? \"\"",
+      "    let body = \"${2:Hello from Rot!}\"",
+      "    let blen = len(body)",
+      "    net_write(conn, \"HTTP/1.1 200 OK\\r\\nContent-Length: {blen}\\r\\nConnection: close\\r\\n\\r\\n{body}\")",
+      "    net_close(conn)",
+      "}"
+    ],
+    "description": "Minimal native HTTP/1.1 server in Rot"
+  }
+}

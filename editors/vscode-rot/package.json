@@ -1,0 +1,34 @@
+{
+  "name": "rot-language",
+  "displayName": "Rot Language",
+  "description": "Syntax highlighting, snippets, and language configuration for the Rot programming language (v1.0).",
+  "version": "1.0.0",
+  "publisher": "theneotic",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rot",
+        "aliases": ["Rot", "rot"],
+        "extensions": [".rot"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rot",
+        "scopeName": "source.rot",
+        "path": "./syntaxes/rot.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rot",
+        "path": "./snippets/rot.json"
+      }
+    ]
+  }
+}

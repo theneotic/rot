@@ -1,0 +1,74 @@
+// Real-time spinning 3D wireframe cube written 100% in Rot v1.0
+// Opens a live Win32 desktop window on Windows via win_* + gfx_* + math_*
+// Run: rotc.exe build examples/cube3d.rot --native --run
+
+struct Vec3 { x: f64, y: f64, z: f64 }
+
+fn project_x(v: Vec3, angle: f64, cx: f64, scale: f64) -> i32 {
+    let ca = math_cos(angle)
+    let sa = math_sin(angle)
+    let rx = v.x * ca - v.z * sa
+    let rz = v.x * sa + v.z * ca + 3.2
+    return (cx + (rx / rz) * scale) as i32
+}
+
+fn project_y(v: Vec3, angle: f64, cy: f64, scale: f64) -> i32 {
+    let ca = math_cos(angle)
+    let sa = math_sin(angle)
+    let rx = v.x * ca - v.z * sa
+    let rz = v.x * sa + v.z * ca + 3.2
+    let tilt = angle * 0.6
+    let ry = v.y * math_cos(tilt) - (rz - 3.2) * math_sin(tilt)
+    let _unused = rx
+    return (cy + (ry / rz) * scale) as i32
+}
+
+fn draw_edge(fb: i32, a: Vec3, b: Vec3, angle: f64, cx: f64, cy: f64, scale: f64) {
+    let x0 = project_x(a, angle, cx, scale)
+    let y0 = project_y(a, angle, cy, scale)
+    let x1 = project_x(b, angle, cx, scale)
+    let y1 = project_y(b, angle, cy, scale)
+    gfx_draw_line(fb, x0, y0, x1, y1, 0, 229, 255)
+}
+
+fn main() {
+    let w: i32 = 480
+    let h: i32 = 360
+    let fb = gfx_new(w, h)
+    let win = win_open("Rot v1.0 — Live 3D Wireframe Cube", w, h)
+    let verts: Vec3[] = [
+        Vec3(-1.0, -1.0, -1.0), Vec3(1.0, -1.0, -1.0),
+        Vec3(1.0, 1.0, -1.0),   Vec3(-1.0, 1.0, -1.0),
+        Vec3(-1.0, -1.0, 1.0),  Vec3(1.0, -1.0, 1.0),
+        Vec3(1.0, 1.0, 1.0),    Vec3(-1.0, 1.0, 1.0)
+    ]
+
+    var angle: f64 = 0.0
+    var frame: i32 = 0
+    while win >= 0 && win_poll(win) {
+        gfx_clear(fb, 10, 11, 14)
+        // Front face
+        draw_edge(fb, verts[0], verts[1], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[1], verts[2], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[2], verts[3], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[3], verts[0], angle, 240.0, 180.0, 260.0)
+        // Back face
+        draw_edge(fb, verts[4], verts[5], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[5], verts[6], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[6], verts[7], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[7], verts[4], angle, 240.0, 180.0, 260.0)
+        // Connectors
+        draw_edge(fb, verts[0], verts[4], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[1], verts[5], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[2], verts[6], angle, 240.0, 180.0, 260.0)
+        draw_edge(fb, verts[3], verts[7], angle, 240.0, 180.0, 260.0)
+        win_present(win, fb)
+        angle = angle + 0.04
+        frame = frame + 1
+        sleep_ms(16)
+    }
+    if win >= 0 {
+        win_close(win)
+    }
+    print("cube3d finished after {frame} frames (cpus={thread_cpu_count()}, tid={thread_id()})")
+}

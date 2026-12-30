@@ -1,4 +1,4 @@
-# Rot Language Specification (v0.6)
+# Rot Language Specification (v1.0)
 
 **Rot** is a universal, self-hosting systems and web language designed around the **82 Speed / 80 Ergonomics / 80 Safety** equilibrium: clean, modern surface syntax compiled directly to **native machine code via Cranelift**, **C99**, and **ES2020+ JavaScript** — complete with its own **self-hosting compiler written 100% in Rot** ([bootstrap/rotc.rot](bootstrap/rotc.rot)).
 
@@ -13,6 +13,7 @@
 | **Stage 3** | `v0.4` | Dynamic lists (`T[]`), 24 stdlib builtins, and **self-hosting `bootstrap/rotc.rot`** achieving byte-for-byte **Gen 1 === Gen 2 fixed point** for both JS and C99 |
 | **v0.5** | `v0.5` | Modules (`import`), tagged-union `enum`/`match` (exhaustive), `for ..` / `for ..=` / `for in` loops, monomorphized generics (`<T>`), `Map<str, V>`, `raw { ... }` safety blocks, 2D PPM graphics (`gfx_*`), TCP HTTP/1.1 GET (`net_http_get`), and cross-platform GitHub Actions CI |
 | **v0.6** | `v0.6` | Universal runtime: native TCP/HTTP server sockets (`net_listen`, `net_accept`, `net_read`, `net_write`, `net_close`), math & timing (`math_sqrt`, `math_sin`, `math_cos`, `math_abs`, `math_floor`, `math_pow`, `math_min`, `math_max`, `time_ms`, `sleep_ms`), environment (`env_get`), binary file I/O (`write_bytes`, `read_bytes`), and `examples/server.rot` |
+| **v1.0** | `v1.0.0` | Complete platform: real-time Win32 desktop windowing (`win_open`, `win_poll`, `win_present`, `win_close`) + `examples/cube3d.rot`, OS threading info (`thread_id`, `thread_cpu_count`), direct x86-64 Windows PE32+ `.exe` emitter written in Rot (`examples/pe_emitter.rot`), package manager (`rotc pkg init\|add\|list\|build` + `rot_modules/`), stdio JSON-RPC 2.0 LSP (`rotc lsp`), and VS Code extension (`editors/vscode-rot/`) |
 
 ---
 
@@ -72,6 +73,7 @@
 - **Networking (TCP Client & Server):** `net_http_get(host, port, path) -> str?`, `net_listen(host, port) -> i32`, `net_accept(server_id) -> i32`, `net_read(conn_id) -> str?`, `net_write(conn_id, data) -> bool`, `net_close(id)` (Winsock2 on Windows, POSIX sockets on Unix)
 - **Math & Timing (3D Games / AI):** `math_sqrt`, `math_sin`, `math_cos`, `math_abs`, `math_floor`, `math_pow`, `math_min`, `math_max`, `time_ms() -> i64`, `sleep_ms(ms)`
 - **Systems & Binary I/O:** `env_get(name) -> str?`, `write_bytes(path, data: i32[]) -> bool`, `read_bytes(path) -> i32[]?`
+- **Real-Time Windowing & Threading (v1.0):** `win_open(title, w, h) -> i32`, `win_poll(id) -> bool`, `win_present(win_id, gfx_id) -> bool`, `win_close(id)`, `thread_id() -> i32`, `thread_cpu_count() -> i32`
 
 ---
 

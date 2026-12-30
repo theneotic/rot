@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/theneotic/rot/releases/tag/v0.6.0"><img src="https://img.shields.io/badge/RELEASE-v0.6.0-111318?style=flat&amp;logo=target&amp;logoColor=FF2A2A&amp;labelColor=0A0B0E" alt="Release v0.6.0" /></a>
-  <a href="https://github.com/theneotic/rot/releases"><img src="https://img.shields.io/badge/TESTS-132%20%2F%20132%20PASS-111318?style=flat&amp;logo=checkmarx&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="Tests 132/132 Pass" /></a>
+  <a href="https://github.com/theneotic/rot/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/RELEASE-v1.0.0-111318?style=flat&amp;logo=target&amp;logoColor=FF2A2A&amp;labelColor=0A0B0E" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/theneotic/rot/releases"><img src="https://img.shields.io/badge/TESTS-137%20%2F%20137%20PASS-111318?style=flat&amp;logo=checkmarx&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="Tests 137/137 Pass" /></a>
   <a href="#02--bootstrap-proof"><img src="https://img.shields.io/badge/BOOTSTRAP-GEN1%20%3D%3D%3D%20GEN2-111318?style=flat&amp;logo=target&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="Bootstrap Verified" /></a>
   <a href="./SPEC.md"><img src="https://img.shields.io/badge/SPEC-DOC-111318?style=flat&amp;logo=readthedocs&amp;logoColor=FF2A2A&amp;labelColor=0A0B0E" alt="Language Spec" /></a>
   <a href="./AGENTS.md"><img src="https://img.shields.io/badge/AI_AGENTS-AGENTS.md-111318?style=flat&amp;logo=openai&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="AI Agents Guide" /></a>
@@ -36,7 +36,7 @@
   <img src="./assets/pipeline-arch.svg?v=1" alt="Rot Compiler Pipeline Architecture" width="100%" />
 </p>
 
-> Prebuilt `rotc` binaries are published under [**Releases**](https://github.com/theneotic/rot/releases/tag/v0.6.0). The compiler source code (`rotc`) is kept private.
+> Prebuilt `rotc` binaries are published under [**Releases**](https://github.com/theneotic/rot/releases/tag/v1.0.0). The compiler source code (`rotc`) is kept private.
 
 <br />
 
@@ -129,7 +129,7 @@ fn main() {
 <a id="04--quickstart"></a>
 ## 04 // QUICKSTART
 
-Download `rotc.exe` (and `rotc_self.exe`) from [**Releases `v0.6.0`**](https://github.com/theneotic/rot/releases/tag/v0.6.0):
+Download `rotc.exe` (and `rotc_self.exe`) from [**Releases `v1.0.0`**](https://github.com/theneotic/rot/releases/tag/v1.0.0):
 
 ```powershell
 # 1. Run a real native HTTP/1.1 server written 100% in Rot
@@ -174,7 +174,8 @@ VERIFICATION // 132 / 132 TESTS PASSING
 | `v0.3.0` | **Stage 2** | Direct standalone native executables via Cranelift + `#![no_std]` runtime + embedded `ld.exe` |
 | `v0.4.0` | **Stage 3** | Dynamic lists (`T[]`), 24 stdlib builtins, inline stack probing, and self-hosting compiler |
 | `v0.5.0` | **Stage 4** | Modules, tagged-union `enum`/`match`, monomorphized generics, `for` loops, `Map<str, V>`, `raw`, `gfx`, TCP HTTP GET |
-| **`v0.6.0`** | **Current** | Native TCP/HTTP server (`net_listen`/`accept`/`read`/`write`/`close`), `math_*`, `time_ms`/`sleep_ms`, `env_get`, binary I/O |
+| `v0.6.0` | **Stage 5** | Native TCP/HTTP server (`net_listen`/`accept`/`read`/`write`/`close`), `math_*`, `time_ms`/`sleep_ms`, `env_get`, binary I/O |
+| **`v1.0.0`** | **Current** | Win32 desktop windowing (`win_*` + `cube3d.rot`), `thread_*`, Rot PE32+ emitter, `rotc pkg` + `rot_modules/`, `rotc lsp`, VS Code extension |
 
 ---
 
@@ -186,11 +187,11 @@ VERIFICATION // 132 / 132 TESTS PASSING
   </a>
   &nbsp;&nbsp;
   <a href="https://github.com/theneotic/rot/releases">
-    <img src="https://img.shields.io/badge/RELEASES-v0.6.0-111318?style=flat&amp;logo=git&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="Releases" />
+    <img src="https://img.shields.io/badge/RELEASES-v1.0.0-111318?style=flat&amp;logo=git&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="Releases" />
   </a>
   &nbsp;&nbsp;
   <a href="./SPEC.md">
-    <img src="https://img.shields.io/badge/SPEC-v0.6.0-111318?style=flat&amp;logo=readthedocs&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="Spec" />
+    <img src="https://img.shields.io/badge/SPEC-v1.0.0-111318?style=flat&amp;logo=readthedocs&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="Spec" />
   </a>
 </p>
 
