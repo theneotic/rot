@@ -1,0 +1,32 @@
+// Real native HTTP/1.1 server written 100% in Rot v0.6
+// Run: rotc.exe build examples/server.rot --native --run
+
+fn main() {
+    let port: i32 = 8080
+    let srv = net_listen("127.0.0.1", port)
+    if srv < 0 {
+        eprint("Failed to bind 127.0.0.1:{port}")
+        exit(1)
+    }
+
+    print("Rot HTTP server listening on http://127.0.0.1:{port}")
+    var served: i32 = 0
+    while true {
+        let conn = net_accept(srv)
+        if conn < 0 {
+            continue
+        }
+        let req = net_read(conn) ?? ""
+        served = served + 1
+        let body = "Hello from Rot v0.6! Request #{served}"
+        let body_len = len(body)
+        let resp = "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: {body_len}\r\nConnection: close\r\n\r\n{body}"
+        if str_starts_with(req, "GET ") {
+            net_write(conn, resp)
+        } else {
+            net_write(conn, "HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+        }
+        net_close(conn)
+    }
+    net_close(srv)
+}

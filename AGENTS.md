@@ -1,10 +1,10 @@
-# AGENTS.md — Writing & Running Rot (`v0.5.0`)
+# AGENTS.md — Writing & Running Rot (`v0.6.0`)
 
 This is the public **Rot** language repository (spec, examples, docs, and prebuilt compiler binaries under Releases). The compiler source code is maintained privately.
 
 ## 1. Running Rot Programs
 
-Download `rotc.exe` (and `rotc_self.exe`) from `https://github.com/theneotic/rot/releases/tag/v0.5.0`:
+Download `rotc.exe` (and `rotc_self.exe`) from `https://github.com/theneotic/rot/releases/tag/v0.6.0`:
 
 ```powershell
 # Compile & run as a standalone native executable (no C compiler needed)
@@ -21,7 +21,7 @@ Download `rotc.exe` (and `rotc_self.exe`) from `https://github.com/theneotic/rot
 node battle.js
 ```
 
-## 2. Exact Rot `v0.5.0` Language Reference
+## 2. Exact Rot `v0.6.0` Language Reference
 
 ### Types
 - **Primitives:** `i32`, `i64`, `f32`, `f64`, `bool`, `str`, `void`
@@ -51,7 +51,9 @@ node battle.js
 - **CLI / File I/O / Process:** `arg_count()`, `arg_get(i)`, `read_file(path) -> str?`, `write_file(path, content) -> bool`, `eprint(msg)`, `exit(code)`
 - **Raw Memory (inside `raw { ... }`):** `raw_alloc(bytes)`, `raw_free(ptr)`, `raw_write_u8(ptr, off, v)`, `raw_read_u8(ptr, off)`, `raw_write_i32(ptr, off, v)`, `raw_read_i32(ptr, off)`
 - **2D Graphics (P3 ASCII PPM):** `gfx_new(w, h)`, `gfx_clear(id, r, g, b)`, `gfx_set_pixel(id, x, y, r, g, b)`, `gfx_fill_rect(id, x, y, w, h, r, g, b)`, `gfx_draw_line(id, x0, y0, x1, y1, r, g, b)`, `gfx_save_ppm(id, path) -> bool`
-- **Networking:** `net_http_get(host, port, path) -> str?`
+- **Networking (Client & Server):** `net_http_get(host, port, path) -> str?`, `net_listen(host, port) -> i32`, `net_accept(server_id) -> i32`, `net_read(conn_id) -> str?`, `net_write(conn_id, data) -> bool`, `net_close(id)`
+- **Math & Timing:** `math_sqrt(x)`, `math_sin(x)`, `math_cos(x)`, `math_abs(x)`, `math_floor(x)`, `math_pow(a, b)`, `math_min(a, b)`, `math_max(a, b)`, `time_ms() -> i64`, `sleep_ms(ms)`
+- **Systems & Binary I/O:** `env_get(name) -> str?`, `write_bytes(path, data: i32[]) -> bool`, `read_bytes(path) -> i32[]?`
 
 ### Gotchas
 - No implicit narrowing (`f64 -> i32` requires `x as i32`).

@@ -1,17 +1,18 @@
-# Rot (`v0.5.0`)
+# Rot (`v0.6.0`)
 
 > Rot is a self-hosting systems and web programming language compiling to standalone native binaries (Cranelift), portable ISO C99, and browser-safe ES2020+ JavaScript.
 
 Repository: https://github.com/theneotic/rot
-Releases (prebuilt `rotc.exe` & `rotc_self.exe`): https://github.com/theneotic/rot/releases/tag/v0.5.0
+Releases (prebuilt `rotc.exe` & `rotc_self.exe`): https://github.com/theneotic/rot/releases/tag/v0.6.0
 
 ## Docs & Entry Points for AI Agents
-- [AGENTS.md](https://raw.githubusercontent.com/theneotic/rot/main/AGENTS.md): Quick run commands, exact v0.5.0 syntax, builtins, and gotchas
-- [SPEC.md](https://raw.githubusercontent.com/theneotic/rot/main/SPEC.md): Full Rot v0.5.0 language specification and stdlib reference
+- [AGENTS.md](https://raw.githubusercontent.com/theneotic/rot/main/AGENTS.md): Quick run commands, exact v0.6.0 syntax, builtins, and gotchas
+- [SPEC.md](https://raw.githubusercontent.com/theneotic/rot/main/SPEC.md): Full Rot v0.6.0 language specification and stdlib reference
 - [README.md](https://raw.githubusercontent.com/theneotic/rot/main/README.md): Overview, architecture schematic, and bootstrap proof summary
 
 ## Examples
 - [main.rot](https://raw.githubusercontent.com/theneotic/rot/main/main.rot): Minimal v0.1-compatible intro program
 - [examples/battle.rot](https://raw.githubusercontent.com/theneotic/rot/main/examples/battle.rot): Mini RPG simulator (structs, optionals, loops, string interpolation)
 - [examples/showcase.rot](https://raw.githubusercontent.com/theneotic/rot/main/examples/showcase.rot): Core v0.2–v0.4 feature tour
+- [examples/server.rot](https://raw.githubusercontent.com/theneotic/rot/main/examples/server.rot): Real native HTTP/1.1 server written 100% in Rot (`net_listen`, `net_accept`, `net_read`, `net_write`, `net_close`)
 - [examples/v05_demo/main.rot](https://raw.githubusercontent.com/theneotic/rot/main/examples/v05_demo/main.rot): Multi-file v0.5 showcase (imports, enums/match, generics, for loops, maps, raw, PPM graphics)
