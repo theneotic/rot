@@ -1,4 +1,4 @@
-# Rot Language Specification (v1.0)
+# Rot Language Specification (v1.1)
 
 **Rot** is a universal, self-hosting systems and web language designed around the **82 Speed / 80 Ergonomics / 80 Safety** equilibrium: clean, modern surface syntax compiled directly to **native machine code via Cranelift**, **C99**, and **ES2020+ JavaScript** — complete with its own **self-hosting compiler written 100% in Rot** ([bootstrap/rotc.rot](bootstrap/rotc.rot)).
 
@@ -14,6 +14,7 @@
 | **v0.5** | `v0.5` | Modules (`import`), tagged-union `enum`/`match` (exhaustive), `for ..` / `for ..=` / `for in` loops, monomorphized generics (`<T>`), `Map<str, V>`, `raw { ... }` safety blocks, 2D PPM graphics (`gfx_*`), TCP HTTP/1.1 GET (`net_http_get`), and cross-platform GitHub Actions CI |
 | **v0.6** | `v0.6` | Universal runtime: native TCP/HTTP server sockets (`net_listen`, `net_accept`, `net_read`, `net_write`, `net_close`), math & timing (`math_sqrt`, `math_sin`, `math_cos`, `math_abs`, `math_floor`, `math_pow`, `math_min`, `math_max`, `time_ms`, `sleep_ms`), environment (`env_get`), binary file I/O (`write_bytes`, `read_bytes`), and `examples/server.rot` |
 | **v1.0** | `v1.0.0` | Complete platform: real-time Win32 desktop windowing (`win_open`, `win_poll`, `win_present`, `win_close`) + `examples/cube3d.rot`, OS threading info (`thread_id`, `thread_cpu_count`), direct x86-64 Windows PE32+ `.exe` emitter written in Rot (`examples/pe_emitter.rot`), package manager (`rotc pkg init\|add\|list\|build` + `rot_modules/`), stdio JSON-RPC 2.0 LSP (`rotc lsp`), and VS Code extension (`editors/vscode-rot/`) |
+| **v1.1** | `v1.1.0` | **Progressive Disclosure (Easy Mode + Systems Mode):** top-level statements without `fn main()`, bare auto-declared typed assignments (`a = 1, b = 2`), and comma-separated assignment lists across all 3 backends — while preserving `let` immutability, static type checking, `enum`/`match`, generics, and `raw { ... }` safety |
 
 ---
 
