@@ -1,50 +1,15 @@
-// Rot v1.2 Interactive Calculator — works in the Web Playground, JS/Node, C99, and native rotc.exe
-// Supports: +  -  *  /  %  ^ (power)  sqrt
+// Rot v1.3.0 — Signature Flow Syntax Calculator
+a = input("First: ") |> num
+op = input("Op (+ - * / % ^ sqrt): ")
 
-fn calc(a: f64, op: str, b: f64) -> f64? {
-    if op == "+" { return a + b }
-    if op == "-" { return a - b }
-    if op == "*" { return a * b }
-    if op == "/" {
-        if b == 0.0 {
-            return none
-        }
-        return a / b
-    }
-    if op == "%" {
-        if b == 0.0 {
-            return none
-        }
-        return ((a as i64) % (b as i64)) as f64
-    }
-    if op == "^" { return math_pow(a, b) }
-    if op == "sqrt" {
-        if a < 0.0 {
-            return none
-        }
-        return math_sqrt(a)
-    }
-    return none
-}
-
-print("=== Rot v1.2 Calculator ===")
-let a_str = input("First number: ")
-let a = str_to_f64(a_str)
-let op = input("Operator (+ - * / % ^ sqrt): ")
-var b = 0.0
-if op != "sqrt" {
-    let b_str = input("Second number: ")
-    b = str_to_f64(b_str)
-}
-
-let res = calc(a, op, b)
-if res == none {
-    print("Error: invalid operation or division by zero")
-} else {
-    let val = res ?? 0.0
-    if op == "sqrt" {
-        print("sqrt({a}) = {val}")
-    } else {
-        print("{a} {op} {b} = {val}")
-    }
+if op == "sqrt" => a |> sqrt |> print
+else {
+    b = input("Second: ") |> num
+    if op == "+" => print(a + b)
+    else if op == "-" => print(a - b)
+    else if op == "*" => print(a * b)
+    else if op == "/" => if b == 0.0 => print("Error: divide by zero") else => print(a / b)
+    else if op == "%" => if b == 0.0 => print("Error: divide by zero") else => print(((a as i64) % (b as i64)) as f64)
+    else if op == "^" => print(pow(a, b))
+    else => print("Unknown operator")
 }

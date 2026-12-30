@@ -56,7 +56,7 @@
       "patterns": [
         {
           "name": "support.function.builtin.rot",
-          "match": "\\b(print|eprint|exit|len|push|pop|map_new|map_set|map_get|map_has|map_remove|map_keys|str_char_at|str_slice|str_from_char|str_starts_with|str_to_i32|str_to_f64|int_to_str|i64_to_str|float_to_str|buf_new|buf_push|buf_push_char|buf_len|buf_clear|buf_to_str|arg_count|arg_get|read_file|write_file|read_bytes|write_bytes|env_get|raw_alloc|raw_free|raw_write_u8|raw_read_u8|raw_write_i32|raw_read_i32|gfx_new|gfx_clear|gfx_set_pixel|gfx_fill_rect|gfx_draw_line|gfx_save_ppm|win_open|win_poll|win_present|win_close|net_http_get|net_listen|net_accept|net_read|net_write|net_close|math_sqrt|math_sin|math_cos|math_abs|math_floor|math_pow|math_min|math_max|time_ms|sleep_ms|thread_id|thread_cpu_count)\\b"
+          "match": "\\b(print|eprint|exit|len|push|pop|map_new|map_set|map_get|map_has|map_remove|map_keys|str_char_at|str_slice|str_from_char|str_starts_with|str_to_i32|str_to_f64|int_to_str|i64_to_str|float_to_str|buf_new|buf_push|buf_push_char|buf_len|buf_clear|buf_to_str|arg_count|arg_get|read_file|write_file|read_bytes|write_bytes|env_get|raw_alloc|raw_free|raw_write_u8|raw_read_u8|raw_write_i32|raw_read_i32|gfx_new|gfx_clear|gfx_set_pixel|gfx_fill_rect|gfx_draw_line|gfx_save_ppm|win_open|win_poll|win_present|win_close|net_http_get|net_listen|net_accept|net_read|net_write|net_close|math_sqrt|math_sin|math_cos|math_abs|math_floor|math_pow|math_min|math_max|num|int|sqrt|abs|floor|sin|cos|pow|min|max|time_ms|sleep_ms|thread_id|thread_cpu_count)\\b"
         }
       ]
     },
