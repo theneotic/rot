@@ -1,4 +1,4 @@
-# Rot Language Specification (v1.3)
+# Rot Language Specification (v1.4)
 
 **Rot** is a universal, self-hosting systems and web language designed around the **82 Speed / 80 Ergonomics / 80 Safety** equilibrium: clean, modern surface syntax compiled directly to **native machine code via Cranelift**, **C99**, and **ES2020+ JavaScript** — complete with its own **self-hosting compiler written 100% in Rot** ([bootstrap/rotc.rot](bootstrap/rotc.rot)).
 
@@ -17,6 +17,7 @@
 | **v1.1** | `v1.1.0` | **Progressive Disclosure (Easy Mode + Systems Mode):** top-level statements without `fn main()`, bare auto-declared typed assignments (`a = 1, b = 2`), and comma-separated assignment lists across all 3 backends — while preserving `let` immutability, static type checking, `enum`/`match`, generics, and `raw { ... }` safety |
 | **v1.2** | `v1.2.0` | **Interactive Input:** `input(prompt: str) -> str` builtin across Native, C99, JS, `rotc lsp`, and inline browser terminal |
 | **v1.3** | `v1.3.0` | **Signature Flow Syntax:** left-associative pipes (`\|>` including `\|> print`), inline arrow branches (`=>` on `if`/`else`/`while`/`for`), and short ergonomic aliases (`num`, `int`, `sqrt`, `abs`, `floor`, `sin`, `cos`, `pow`, `min`, `max`) across all 3 backends |
+| **v1.4** | `v1.4.0` | **Developer Tools & Flagship Apps:** `win_key_down(key)`, `rand_int(min, max)`, `rotc fmt [--check]`, `rotc test`, cross-platform release workflow + `install.sh`, playable `examples/pong.rot`, `examples/api_server.rot`, and `rot-web` share links + syntax highlight + `/docs` |
 
 ---
 

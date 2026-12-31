@@ -1,0 +1,46 @@
+// Real JSON REST API server written 100% in Rot v1.4.0
+// Imports std/http.rot, std/json.rot, and std/math.rot
+// Run: rotc.exe build examples/api_server.rot --native --run
+
+import "../std/http.rot"
+import "../std/json.rot"
+import "../std/math.rot"
+
+fn main() {
+    let port: i32 = 8080
+    let srv = net_listen("127.0.0.1", port)
+    if srv < 0 {
+        eprint("Failed to bind 127.0.0.1:{port}")
+        exit(1)
+    }
+
+    let start_ms = time_ms()
+    print("Rot v1.4 API Server listening on http://127.0.0.1:{port}")
+
+    while true {
+        let conn = net_accept(srv)
+        if conn < 0 => continue
+
+        let req = net_read(conn) ?? ""
+        if http_method_is(req, "GET") && http_path_is(req, "/") {
+            let resp = http_html("<h1>Rot v1.4 API Server</h1><p>Try <a href=\"/api/status\">/api/status</a></p>")
+            net_write(conn, resp)
+        } else if http_method_is(req, "GET") && http_path_is(req, "/api/status") {
+            let uptime_ms = clamp((time_ms() - start_ms) as f64, 0.0, 2147483647.0) as i32
+            let fields: str[] = [
+                json_kv("name", json_str("rot")),
+                json_kv("version", json_str("1.4.0")),
+                json_kv("cpus", json_int(thread_cpu_count())),
+                json_kv("uptime_ms", json_int(uptime_ms)),
+                json_kv("ok", json_bool(true))
+            ]
+            let resp = fields |> json_obj |> http_json
+            net_write(conn, resp)
+        } else {
+            net_write(conn, http_not_found("Route not found"))
+        }
+        net_close(conn)
+    }
+
+    net_close(srv)
+}

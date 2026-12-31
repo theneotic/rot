@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/theneotic/rot/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/RELEASE-v1.3.0-111318?style=flat&amp;logo=target&amp;logoColor=FF2A2A&amp;labelColor=0A0B0E" alt="Release v1.3.0" /></a>
-  <a href="https://github.com/theneotic/rot/releases"><img src="https://img.shields.io/badge/TESTS-143%20%2F%20143%20PASS-111318?style=flat&amp;logo=checkmarx&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="Tests 143/143 Pass" /></a>
+  <a href="https://github.com/theneotic/rot/releases/tag/v1.4.0"><img src="https://img.shields.io/badge/RELEASE-v1.4.0-111318?style=flat&amp;logo=target&amp;logoColor=FF2A2A&amp;labelColor=0A0B0E" alt="Release v1.4.0" /></a>
+  <a href="https://github.com/theneotic/rot/releases"><img src="https://img.shields.io/badge/TESTS-159%20%2F%20159%20PASS-111318?style=flat&amp;logo=checkmarx&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="Tests 159/159 Pass" /></a>
   <a href="#02--bootstrap-proof"><img src="https://img.shields.io/badge/BOOTSTRAP-GEN1%20%3D%3D%3D%20GEN2-111318?style=flat&amp;logo=target&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="Bootstrap Verified" /></a>
   <a href="./SPEC.md"><img src="https://img.shields.io/badge/SPEC-DOC-111318?style=flat&amp;logo=readthedocs&amp;logoColor=FF2A2A&amp;labelColor=0A0B0E" alt="Language Spec" /></a>
   <a href="./AGENTS.md"><img src="https://img.shields.io/badge/AI_AGENTS-AGENTS.md-111318?style=flat&amp;logo=openai&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="AI Agents Guide" /></a>
@@ -38,7 +38,7 @@
   <img src="./assets/pipeline-arch.svg?v=1" alt="Rot Compiler Pipeline Architecture" width="100%" />
 </p>
 
-> Prebuilt `rotc` binaries are published under [**Releases**](https://github.com/theneotic/rot/releases/tag/v1.3.0). The compiler source code (`rotc`) is kept private.
+> Prebuilt `rotc` binaries are published under [**Releases**](https://github.com/theneotic/rot/releases/tag/v1.4.0). The compiler source code (`rotc`) is kept private.
 
 <br />
 
@@ -185,7 +185,8 @@ VERIFICATION // 132 / 132 TESTS PASSING
 | `v1.0.0` | **Stage 6** | Win32 desktop windowing (`win_*` + `cube3d.rot`), `thread_*`, Rot PE32+ emitter, `rotc pkg` + `rot_modules/`, `rotc lsp`, VS Code extension |
 | `v1.1.0` | **Stage 7** | Progressive Disclosure: Easy Mode scripts (`print("hi")`, `a = 1, b = 2`) + full Systems Mode in the same file across all 3 backends |
 | `v1.2.0` | **Stage 8** | Interactive `input(prompt: str) -> str` builtin across Native, C99, JS, LSP, and inline browser terminal |
-| **`v1.3.0`** | **Current** | Signature Flow Syntax: pipes (`\|>`, `\|> print`), inline `=>` branches, and short aliases (`num`, `int`, `sqrt`, `pow`, etc.) |
+| `v1.3.0` | **Stage 9** | Signature Flow Syntax: pipes (`\|>`, `\|> print`), inline `=>` branches, and short aliases (`num`, `int`, `sqrt`, `pow`, etc.) |
+| **`v1.4.0`** | **Current** | `win_key_down`, `rand_int`, `rotc fmt`, `rotc test`, cross-platform releases, `install.sh`, Pong game, JSON API server, web `/docs` & share links |
 
 ---
 
@@ -197,11 +198,11 @@ VERIFICATION // 132 / 132 TESTS PASSING
   </a>
   &nbsp;&nbsp;
   <a href="https://github.com/theneotic/rot/releases">
-    <img src="https://img.shields.io/badge/RELEASES-v1.3.0-111318?style=flat&amp;logo=git&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="Releases" />
+    <img src="https://img.shields.io/badge/RELEASES-v1.4.0-111318?style=flat&amp;logo=git&amp;logoColor=00E5FF&amp;labelColor=0A0B0E" alt="Releases" />
   </a>
   &nbsp;&nbsp;
   <a href="./SPEC.md">
-    <img src="https://img.shields.io/badge/SPEC-v1.3.0-111318?style=flat&amp;logo=readthedocs&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="Spec" />
+    <img src="https://img.shields.io/badge/SPEC-v1.4.0-111318?style=flat&amp;logo=readthedocs&amp;logoColor=10B981&amp;labelColor=0A0B0E" alt="Spec" />
   </a>
 </p>
 
